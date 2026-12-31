@@ -1,0 +1,27 @@
+[
+  {
+    "name": "TypeScript",
+    "color": "#3178c6",
+    "pct": 51
+  },
+  {
+    "name": "JavaScript",
+    "color": "#f1e05a",
+    "pct": 45.5
+  },
+  {
+    "name": "Python",
+    "color": "#3572A5",
+    "pct": 2.5
+  },
+  {
+    "name": "Java",
+    "color": "#b07219",
+    "pct": 0.5
+  },
+  {
+    "name": "PLpgSQL",
+    "color": "#336790",
+    "pct": 0.4
+  }
+]

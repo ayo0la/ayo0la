@@ -1,5 +1,5 @@
 // Refreshes the README's latest posts and the stats card. No dependencies.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 
 const USER = 'ayo0la'
 const FEED = 'https://ayoola-morakinyo.vercel.app/rss.xml'
@@ -31,6 +31,39 @@ async function gql(query) {
   return json.data
 }
 
+// Languages across public AND private repos. The Actions token cannot see private
+// repos, so this uses PROFILE_TOKEN when set and otherwise the saved snapshot in
+// data/languages.json (refresh it locally with: GITHUB_TOKEN=$(gh auth token) PROFILE_TOKEN=$(gh auth token) node scripts/update.mjs).
+async function allLanguages() {
+  const token = process.env.PROFILE_TOKEN
+  if (!token) return existsSync('data/languages.json') ? JSON.parse(readFileSync('data/languages.json', 'utf8')) : null
+  const langs = new Map()
+  let cursor = null
+  do {
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: { authorization: `bearer ${token}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ query: `{ viewer { repositories(first: 100, after: ${cursor ? `"${cursor}"` : null}, ownerAffiliations: OWNER, isFork: false) { pageInfo { hasNextPage endCursor } nodes { languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } } } } } }` }),
+    })
+    const page = (await res.json()).data.viewer.repositories
+    for (const repo of page.nodes) {
+      for (const { size, node } of repo.languages.edges) {
+        if (SKIP_LANGS.has(node.name)) continue
+        const cur = langs.get(node.name) || { size: 0, color: node.color || '#888' }
+        cur.size += size
+        langs.set(node.name, cur)
+      }
+    }
+    cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null
+  } while (cursor)
+  const all = [...langs.values()].reduce((n, v) => n + v.size, 0)
+  const top = [...langs.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 5)
+    .map(([name, v]) => ({ name, color: v.color, pct: Math.round((v.size / all) * 1000) / 10 }))
+  mkdirSync('data', { recursive: true })
+  writeFileSync('data/languages.json', JSON.stringify(top, null, 2) + '\n')
+  return top
+}
+
 async function stats() {
   const data = await gql(`{
     user(login: "${USER}") {
@@ -57,7 +90,7 @@ async function stats() {
     contributions: data.user.contributionsCollection.contributionCalendar.totalContributions,
     repos: data.user.repositories.totalCount,
     merged: data.merged.issueCount,
-    langs: top.map(([name, v]) => ({ name, color: v.color, pct: (v.size / total) * 100 })),
+    langs: (await allLanguages()) || top.map(([name, v]) => ({ name, color: v.color, pct: (v.size / total) * 100 })),
   }
 }
 
@@ -73,8 +106,9 @@ function statsSvg(s) {
     <text x="36" y="${68 + i * 50}" font-size="30" font-weight="700" fill="#ffd700">${esc(n)}</text>
     <text x="132" y="${66 + i * 50}" font-size="15.5" fill="#c9c9c9">${esc(label)}</text>`).join('')
   let x = barX
+  const shown = s.langs.reduce((n, l) => n + l.pct, 0)
   const segs = s.langs.map((l) => {
-    const w = (l.pct / 100) * barW
+    const w = (l.pct / shown) * barW
     const seg = `<rect x="${x.toFixed(1)}" y="64" width="${Math.max(w, 2).toFixed(1)}" height="12" fill="${l.color}"/>`
     x += w
     return seg

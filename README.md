@@ -4,6 +4,8 @@
 
 Founder and engineer in Atlanta. I take products from an empty repo to production, and I care most about computer vision: teaching models to tell very similar things apart.
 
+<a href="https://github.com/ayo0la/profile-pet"><img src="assets/pet.svg" alt="Facet, my profile pet. Its mood and level come from my GitHub contributions" width="100%"></a>
+
 ## What I'm building
 
 - **[MDFLD](https://mdfld.co)**: a marketplace for authentic football boots. I'm the founder and I run engineering. Right now I'm training a model that names a boot's exact model and colourway and tells an authentic pair from a fake.

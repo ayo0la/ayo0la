@@ -19,12 +19,16 @@ jobs:
       - run: node scripts/update.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: ayo0la/profile-pet@v1
+        with:
+          pet: facet
+          out: assets/pet.svg
       - name: Commit changes
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md assets/stats.svg
+            git add README.md assets/stats.svg assets/pet.svg
             git commit -m "Profile refreshed."
             git push
           fi

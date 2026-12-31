@@ -62,7 +62,7 @@ async function stats() {
 }
 
 function statsSvg(s) {
-  const W = 1280, H = 210, barX = 660, barW = 560
+  const W = 860, H = 200, barX = 452, barW = 368
   const font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
   const tiles = [
     [s.contributions.toLocaleString('en-US'), 'contributions in the last year'],
@@ -70,8 +70,8 @@ function statsSvg(s) {
     [String(s.repos), 'public repositories'],
   ]
   const tileSvg = tiles.map(([n, label], i) => `
-    <text x="56" y="${72 + i * 52}" font-size="30" font-weight="700" fill="#ffd700">${esc(n)}</text>
-    <text x="170" y="${70 + i * 52}" font-size="16" fill="#c9c9c9">${esc(label)}</text>`).join('')
+    <text x="36" y="${68 + i * 50}" font-size="30" font-weight="700" fill="#ffd700">${esc(n)}</text>
+    <text x="132" y="${66 + i * 50}" font-size="15.5" fill="#c9c9c9">${esc(label)}</text>`).join('')
   let x = barX
   const segs = s.langs.map((l) => {
     const w = (l.pct / 100) * barW
@@ -81,14 +81,14 @@ function statsSvg(s) {
   }).join('')
   const legend = s.langs.map((l, i) => {
     const col = i % 2, row = Math.floor(i / 2)
-    const lx = barX + col * 280, ly = 112 + row * 30
-    return `<circle cx="${lx + 6}" cy="${ly - 5}" r="6" fill="${l.color}"/><text x="${lx + 22}" y="${ly}" font-size="16" fill="#e6e6e6">${esc(l.name)} <tspan fill="#8a8a8a">${l.pct.toFixed(1)}%</tspan></text>`
+    const lx = barX + col * 190, ly = 112 + row * 30
+    return `<circle cx="${lx + 6}" cy="${ly - 5}" r="6" fill="${l.color}"/><text x="${lx + 22}" y="${ly}" font-size="15.5" fill="#e6e6e6">${esc(l.name)} <tspan fill="#8a8a8a">${l.pct.toFixed(1)}%</tspan></text>`
   }).join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="GitHub stats for Ayoola Morakinyo" font-family="${font}">
 <rect width="${W}" height="${H}" rx="18" fill="#080808"/>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="18" fill="none" stroke="#ffd700" stroke-opacity=".18"/>
 ${tileSvg}
-<line x1="610" y1="36" x2="610" y2="${H - 36}" stroke="#ffffff" stroke-opacity=".08"/>
+<line x1="424" y1="36" x2="424" y2="${H - 36}" stroke="#ffffff" stroke-opacity=".08"/>
 <text x="${barX}" y="46" font-size="13" letter-spacing="3" fill="#4FC3F7">TOP LANGUAGES</text>
 <clipPath id="bar"><rect x="${barX}" y="64" width="${barW}" height="12" rx="6"/></clipPath>
 <g clip-path="url(#bar)">${segs}</g>

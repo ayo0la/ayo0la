@@ -4,7 +4,7 @@
 
 Founder and engineer in Atlanta. I take products from an empty repo to production, and I care most about computer vision: teaching models to tell very similar things apart.
 
-<a href="https://github.com/ayo0la/profile-pet"><img src="assets/pet.svg" alt="Facet, my profile pet. Its mood and level come from my GitHub contributions" width="100%"></a>
+<a href="https://github.com/ayo0la/profile-pet"><img src="assets/pet.svg" alt="Boots, my profile pet. Its mood and level come from my GitHub contributions" width="100%"></a>
 
 ## What I'm building
 

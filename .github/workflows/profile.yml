@@ -21,7 +21,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: ayo0la/profile-pet@v1
         with:
-          pet: facet
+          pet: boots
           out: assets/pet.svg
       - name: Commit changes
         run: |

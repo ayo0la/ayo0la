@@ -2,7 +2,7 @@
 <rect width="1280" height="210" rx="18" fill="#080808"/>
 <rect x="0.5" y="0.5" width="1279" height="209" rx="18" fill="none" stroke="#ffd700" stroke-opacity=".18"/>
 
-    <text x="56" y="72" font-size="30" font-weight="700" fill="#ffd700">1,729</text>
+    <text x="56" y="72" font-size="30" font-weight="700" fill="#ffd700">1,730</text>
     <text x="170" y="70" font-size="16" fill="#c9c9c9">contributions in the last year</text>
     <text x="56" y="124" font-size="30" font-weight="700" fill="#ffd700">11</text>
     <text x="170" y="122" font-size="16" fill="#c9c9c9">pull requests merged into other projects</text>
@@ -11,6 +11,6 @@
 <line x1="610" y1="36" x2="610" y2="174" stroke="#ffffff" stroke-opacity=".08"/>
 <text x="660" y="46" font-size="13" letter-spacing="3" fill="#4FC3F7">TOP LANGUAGES</text>
 <clipPath id="bar"><rect x="660" y="64" width="560" height="12" rx="6"/></clipPath>
-<g clip-path="url(#bar)"><rect x="660.0" y="64" width="371.6" height="12" fill="#3178c6"/><rect x="1031.6" y="64" width="185.8" height="12" fill="#f1e05a"/><rect x="1217.4" y="64" width="2.6" height="12" fill="#3572A5"/></g>
-<circle cx="666" cy="107" r="6" fill="#3178c6"/><text x="682" y="112" font-size="16" fill="#e6e6e6">TypeScript <tspan fill="#8a8a8a">66.4%</tspan></text><circle cx="946" cy="107" r="6" fill="#f1e05a"/><text x="962" y="112" font-size="16" fill="#e6e6e6">JavaScript <tspan fill="#8a8a8a">33.2%</tspan></text><circle cx="666" cy="137" r="6" fill="#3572A5"/><text x="682" y="142" font-size="16" fill="#e6e6e6">Python <tspan fill="#8a8a8a">0.5%</tspan></text>
+<g clip-path="url(#bar)"><rect x="660.0" y="64" width="369.9" height="12" fill="#3178c6"/><rect x="1029.9" y="64" width="187.6" height="12" fill="#f1e05a"/><rect x="1217.5" y="64" width="2.5" height="12" fill="#3572A5"/></g>
+<circle cx="666" cy="107" r="6" fill="#3178c6"/><text x="682" y="112" font-size="16" fill="#e6e6e6">TypeScript <tspan fill="#8a8a8a">66.1%</tspan></text><circle cx="946" cy="107" r="6" fill="#f1e05a"/><text x="962" y="112" font-size="16" fill="#e6e6e6">JavaScript <tspan fill="#8a8a8a">33.5%</tspan></text><circle cx="666" cy="137" r="6" fill="#3572A5"/><text x="682" y="142" font-size="16" fill="#e6e6e6">Python <tspan fill="#8a8a8a">0.5%</tspan></text>
 </svg>
